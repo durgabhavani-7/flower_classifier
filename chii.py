@@ -1,6 +1,9 @@
 import streamlit as st
 import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
 import joblib
+
 # ======================================
 # PAGE CONFIG
 # ======================================
@@ -99,8 +102,7 @@ if predict_btn:
 st.subheader("📊 Accuracy Comparison")
 
 st.info(
-    import pandas as pd
-import matplotlib.pyplot as plt
+
 
 accuracy_df = pd.DataFrame({
     "Model": ["KNN", "Naive Bayes", "Decision Tree"],
@@ -161,7 +163,7 @@ st.pyplot(fig2)
 st.subheader("🎯 Decision Boundary Plot")
 
 st.info(
-    from sklearn.neighbors import KNeighborsClassifier
+   from sklearn.neighbors import KNeighborsClassifier
 from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
 
