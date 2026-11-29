@@ -38,7 +38,8 @@ data.columns = [
 
 X = data.iloc[:, :4]
 y = data.iloc[:, 4]
-
+X = X.values
+y = y.values
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -124,7 +125,7 @@ if predict:
         petal_width
     ]])
 
-    prediction = model.predict(sample)
+   prediction = model.predict(np.array(sample))
 
     st.metric(
         "🌸 Flower Name",
@@ -137,9 +138,9 @@ if predict:
 
 st.subheader("📊 Accuracy Comparison")
 
-knn_pred = knn.predict(X_test)
-nb_pred = nb.predict(X_test)
-dt_pred = dt.predict(X_test)
+knn_pred = knn.predict(X_test.values)
+nb_pred = nb.predict(X_test.values)
+dt_pred = dt.predict(X_test.values)
 
 knn_acc = accuracy_score(y_test, knn_pred)
 nb_acc = accuracy_score(y_test, nb_pred)
