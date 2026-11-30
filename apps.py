@@ -287,9 +287,6 @@ st.divider()
 
 st.subheader("🔲 Confusion Matrix")
 
-
-
-# Evaluation split
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -316,7 +313,7 @@ cm = confusion_matrix(
     labels=labels
 )
 
-fig, ax = plt.subplots(figsize=(7, 5))
+fig, ax = plt.subplots(figsize=(4, 3))
 
 im = ax.imshow(cm, cmap="Blues")
 
@@ -413,7 +410,7 @@ Z = np.array([
     class_mapping[value] for value in Z
 ]).reshape(xx.shape)
 
-fig, ax = plt.subplots(figsize=(9, 6))
+fig, ax = plt.subplots(figsize=(5, 3.6))
 
 ax.contourf(
     xx,
