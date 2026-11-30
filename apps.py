@@ -406,7 +406,7 @@ Z = np.array([
     class_mapping[value] for value in Z
 ]).reshape(xx.shape)
 
-fig, ax = plt.subplots(figsize=())
+fig, ax = plt.subplots(figsize=(6,4))
 
 ax.contourf(
     xx,
