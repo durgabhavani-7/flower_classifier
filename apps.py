@@ -313,7 +313,7 @@ cm = confusion_matrix(
     labels=labels
 )
 
-fig, ax = plt.subplots(figsize=(4, 3))
+fig, ax = plt.subplots(figsize=(6, 4))
 
 im = ax.imshow(cm, cmap="Blues")
 
@@ -350,10 +350,7 @@ st.write(
 )
 
 st.divider()
-
-# ==========================================
 # 10. DECISION BOUNDARY GRAPH
-# ==========================================
 
 st.subheader("📍 Decision Boundary Visualization")
 
@@ -382,7 +379,6 @@ xx, yy = np.meshgrid(
     np.linspace(y_min, y_max, 150)
 )
 
-# Other two features kept at their dataset means
 grid = pd.DataFrame({
     "sepal_length": np.full(
         xx.size,
@@ -410,7 +406,7 @@ Z = np.array([
     class_mapping[value] for value in Z
 ]).reshape(xx.shape)
 
-fig, ax = plt.subplots(figsize=(5, 3.6))
+fig, ax = plt.subplots(figsize=())
 
 ax.contourf(
     xx,
@@ -420,7 +416,6 @@ ax.contourf(
     cmap="viridis"
 )
 
-# Actual flower observations
 point_colors = [
     class_mapping[value] for value in y
 ]
